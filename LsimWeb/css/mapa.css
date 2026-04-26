@@ -1,0 +1,206 @@
+/* --- CONFIGURAÇÕES DO MAPA TECNOLÓGICO --- */
+
+/* Fundo escuro que cobre a tela toda */
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9); /* Escurece o fundo */
+    z-index: 10000; /* Fica acima do mapa */
+    justify-content: center; /* Centraliza horizontal */
+    align-items: center; /* Centraliza vertical */
+    backdrop-filter: blur(8px); /* Efeito de desfoque no fundo */
+}
+
+/* Caixa do formulário */
+.modal-content {
+    background: #0d0d0d;
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid var(--neon-green);
+    box-shadow: 0 0 30px rgba(57, 255, 20, 0.2);
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+    text-align: center;
+}
+
+/* O "X" de fechar */
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    color: var(--neon-green);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-modal:hover {
+    transform: scale(1.2);
+    text-shadow: 0 0 10px var(--neon-green);
+}
+
+/* Ajuste dos inputs dentro do modal */
+#form-coleta {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+#form-coleta input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(57, 255, 20, 0.3);
+    padding: 12px;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+    font-family: 'Orbitron', sans-serif;
+}
+
+#form-coleta input:focus {
+    border-color: var(--neon-green);
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.2);
+}
+
+:root {
+    --neon-green: #00e676;
+    --tech-blue: #2980b9;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+}
+
+/* Container do Título e Header */
+.home-header {
+    text-align: center;
+    margin: 30px 0;
+    color: white;
+}
+
+.glitch {
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-shadow: 0 0 15px var(--neon-green);
+    letter-spacing: 3px;
+}
+
+/* Moldura 3D para o Mapa (Map Frame) */
+.map-frame {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 230, 118, 0.3);
+    padding: 12px;
+    border-radius: 25px;
+    margin: 0 auto 30px auto;
+    max-width: 95%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 230, 118, 0.1);
+    transform-style: preserve-3d; /* Essencial para o efeito Tilt */
+}
+
+#map {
+    width: 100%;
+    height: 380px;
+    border-radius: 18px;
+    }
+
+/* Lista de Legenda Estilizada */
+.tech-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+    text-align: left;
+}
+
+.tech-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: #cfd8dc;
+    font-size: 0.9rem;
+}
+
+.tech-list i {
+    font-size: 1.1rem;
+    filter: drop-shadow(0 0 5px currentColor);
+}
+
+/* Ajustes nos Botões dentro dos Cards do Mapa */
+.btn-action {
+    background: transparent;
+    border: 1px solid var(--neon-green);
+    color: var(--neon-green);
+    padding: 12px;
+    border-radius: 12px;
+    width: 100%;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: inset 0 0 5px rgba(0, 230, 118, 0.2);
+}
+
+.btn-action:hover {
+    background: var(--neon-green);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-green);
+}
+
+/* Garante que a Bottom Nav siga o padrão escuro */
+.bottom-nav {
+    background: rgba(10, 17, 10, 0.96) !important;
+    border-top: 1px solid rgba(0, 230, 118, 0.3);
+}
+
+.nav-item.active {
+    color: var(--neon-green) !important;
+}
+.search-container {
+    display: flex;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--neon-green);
+}
+
+#address-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    outline: none;
+}
+
+#search-button {
+    background: var(--neon-green);
+    color: black;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.map-frame, .menu-card {
+    /* Essa curva 'cubic-bezier' faz o card parecer que tem peso real */
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1) !important;
+    will-change: transform;
+    transform-style: preserve-3d; /* Mantém a profundidade correta */
+}
+
+/* Evita que a barra de busca 'trema' dentro do card inclinado */   
+.search-container {
+    transform: translateZ(20px); /* Faz a barra flutuar levemente acima do mapa */
+}
+/* Isso garante que o modal não fique escondido atrás do mapa */
+.modal-overlay {
+    z-index: 9999 !important; 
+    display: none; 
+    position: fixed;
+    /* ... resto do seu código ... */
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSIM - Home Profissional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+    <div class="tech-bg"></div>
+
+    <div class="main-container">
+        <header class="home-header">
+            <h1 class="glitch" data-text="Olá, Eco-Parceiro!">Olá, Eco-Parceiro! 🌿</h1>
+            <p>Status do Sistema: <span style="color: var(--tech-glow); font-weight: bold;">ONLINE</span></p>
+        </header>
+
+        <div class="menu-grid">
+            <a href="mapa.html" class="menu-card" data-tilt>
+                <div class="card-badge">LIVE</div>
+                <div class="card-icon"><i class="fa-solid fa-satellite-dish"></i></div>
+                <div class="card-info">
+                    <h3>Mapa de Coleta</h3>
+                    <p>Rastrear e-lixo próximo</p>
+                </div>
+            </a>
+
+            <a href="marketplace.html" class="menu-card" data-tilt>
+                <div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
+                <div class="card-info">
+                    <h3>Negócios</h3>
+                    <p>Marketplace de resíduos</p>
+                </div>
+            </a>
+
+            <a href="eco-social.html" class="menu-card" data-tilt>
+                <div class="points-tag">+500 XP</div>
+                <div class="card-icon gold-glow"><i class="fa-solid fa-medal"></i></div>
+                <div class="card-info">
+                    <h3>Eco-Social</h3>
+                    <p>Rankings e Games</p>
+                </div>
+            </a>
+
+            <a href="perfil.html" class="menu-card" data-tilt>
+                <div class="card-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+                <div class="card-info">
+                    <h3>Meu Perfil</h3>
+                    <p>Dados e Portfólio</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+    <a href="home.html" class="nav-item active">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </a>
+    <a href="mapa.html" class="nav-item">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span>Mapa</span>
+    </a>
+    <a href="marketplace.html" class="nav-item">
+        <i class="fa-solid fa-handshake"></i>
+        <span>Negócios</span>
+    </a>
+    <a href="eco-social.html" class="nav-item" id="nav-games">
+        <i class="fa-solid fa-gamepad"></i><span>Games</span>
+    </a>
+    <a href="perfil.html" class="nav-item">
+        <i class="fa-solid fa-user"></i>
+        <span>Perfil</span>
+    </a>
+</nav>
+
+    <script type="module" src="Js/index.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script>
+        // Ativa o movimento 3D nos novos cards
+        VanillaTilt.init(document.querySelectorAll(".menu-card"), {
+            max: 15,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.3,
+        });
+    </script>
+</body>
+</html>

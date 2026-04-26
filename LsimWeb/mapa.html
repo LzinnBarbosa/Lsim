@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSIM - Geo-Rastreamento</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <link rel="stylesheet" href="css/home.css"> 
+    <link rel="stylesheet" href="css/mapa.css"> 
+</head>
+<body>
+
+    <div class="tech-bg"></div>
+
+    <div class="main-container">
+        <header class="home-header">
+            <h1 class="glitch" data-text="GEO-RASTREAMENTO">GEO-RASTREAMENTO</h1>
+            <p>Protocolo de localização: <span style="color: var(--neon-green);">ATIVO</span></p>
+        </header>
+
+        <div class="map-frame" data-tilt>
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="address-input" placeholder="BUSCAR COORDENADAS DE ENDEREÇO...">
+                <button id="search-button">LOCALIZAR</button>
+            </div>
+            
+            <div id="map"></div>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card" data-tilt>
+                <div class="card-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                <div class="card-info">
+                    <h3>Solicitar Coleta</h3>
+                    <p>Agendar retirada de hardware em domicílio.</p>
+                    <button class="btn-action" id="btn-abrir-protocolo" style="margin-top: 15px;">INICIAR PROTOCOLO</button>
+                </div>
+            </div>
+
+            <div class="menu-card" data-tilt>
+                <div class="card-info">
+                    <h3>Legenda de Sistema</h3>
+                    <ul class="tech-list">
+                        <li><i class="fa-solid fa-location-dot" style="color: var(--neon-green);"></i> Unidade Voluntária</li>
+                        <li><i class="fa-solid fa-microchip" style="color: #2980b9;"></i> Cooperativa Parceira</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-protocolo" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3 style="color: var(--neon-green); margin-bottom: 10px;">SOLICITAR COLETA</h3>
+        <p style="font-size: 0.9em; margin-bottom: 20px;">Informe os dados para o rastreio.</p>
+        
+        <form id="form-coleta">
+            <input type="text" placeholder="Hardware (ex: Placa de vídeo)" required>
+            <input type="datetime-local" required>
+            <button type="submit" class="btn-action">CONFIRMAR PROTOCOLO</button>
+        </form>
+    </div>
+</div>
+
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="mapa.html" class="nav-item active"><i class="fa-solid fa-map-location-dot"></i><span>Mapa</span></a>
+        <a href="marketplace.html" class="nav-item"><i class="fa-solid fa-handshake"></i><span>Negócios</span></a>
+        <a href="eco-social.html" class="nav-item" id="nav-games"><i class="fa-solid fa-gamepad"></i><span>Games</span></a>
+        <a href="perfil.html" class="nav-item"><i class="fa-solid fa-user"></i><span>Perfil</span></a>
+    </nav>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    
+    <script type="module" src="Js/mapa.js"></script>
+
+    <script>
+        VanillaTilt.init(document.querySelectorAll(".map-frame, .menu-card"), {
+            max: 1.5,
+            speed: 800,
+            perspective: 1500,
+            scale: 1.01,
+            glare: true,
+            "max-glare": 0.15
+        });
+
+        window.addEventListener('load', () => {
+            if(window.initMap) window.initMap();
+        });
+    </script>
+</body>
+</html> 

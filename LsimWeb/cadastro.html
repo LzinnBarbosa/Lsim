@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSIM - Criar Conta</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div id="login-screen" class="screen active-screen">
+        <div class="login-card">
+            <i class="fa-solid fa-user-plus fa-3x" style="color: var(--primary); margin-bottom: 15px;"></i>
+            <h2>CRIAR CONTA</h2>
+            <p>Junte-se à logística reversa</p>
+            
+            <input type="text" id="reg-nome" placeholder="Nome Completo">
+            <input type="email" id="reg-email" placeholder="Seu melhor e-mail">
+            <input type="password" id="reg-pass" placeholder="Crie uma senha">
+            
+            <button class="btn-action" onclick="registrarUsuario()">CADASTRAR</button>
+            
+            <p style="margin-top: 20px; font-size: 0.8rem; color: #666;">
+                Já tem conta? <a href="login.html" style="color: var(--primary);">Fazer Login</a>
+            </p>
+        </div>
+    </div>
+
+    <script type="module" src="js/index.js"></script>
+</body>
+</html>

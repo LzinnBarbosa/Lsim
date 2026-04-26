@@ -1,0 +1,184 @@
+/* --- CONFIGURAÇÕES GERAIS --- */
+:root {
+    --primary-tech: #2e7d32;
+    --neon-green: #00e676;
+    --circuit-bg: #0a110a;
+    --glass-white: rgba(255, 255, 255, 0.08);
+    --gold-medal: #ffca28;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--circuit-bg);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* --- FUNDO DINÂMICO DE PLACA-MÃE --- */
+.tech-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    background-image: 
+        linear-gradient(rgba(33, 126, 81, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 230, 118, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.tech-bg::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/circuit-board.png');
+    opacity: 0.12;
+    filter: invert(1);
+}
+
+/* --- CONTEÚDO E HEADER --- */
+.main-container {
+    padding: 30px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-bottom: 100px; /* Espaço para a nav inferior */
+}
+
+.home-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.home-header h1 {
+    font-size: 2.4rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px var(--neon-green);
+    margin-bottom: 10px;
+}
+
+/* --- GRID DE CARDS 3D --- */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    perspective: 1200px; /* Profundidade para o efeito 3D */
+}
+
+.menu-card {
+    background: var(--glass-white);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 28px;
+    padding: 35px 20px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.menu-card:hover {
+    border-color: var(--neon-green);
+    background: rgba(0, 230, 118, 0.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 230, 118, 0.1);
+}
+
+/* --- ÍCONES TECNOLÓGICOS --- */
+.card-icon {
+    font-size: 3.8rem;
+    margin-bottom: 20px;
+    color: var(--neon-green);
+    filter: drop-shadow(0 0 10px rgba(0, 230, 118, 0.3));
+    transition: transform 0.5s ease;
+}
+
+.menu-card:hover .card-icon {
+    transform: translateZ(50px) scale(1.1); /* Ícone pula para fora no 3D */
+}
+
+.gold-glow {
+    color: var(--gold-medal);
+    filter: drop-shadow(0 0 15px rgba(255, 202, 40, 0.4));
+}
+
+/* --- TEXTOS DOS CARDS --- */
+.card-info h3 {
+    color: #fff;
+    font-size: 1.4rem;
+    margin: 10px 0;
+}
+
+.card-info p {
+    color: #b0bec5;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* --- TAGS DE DESTAQUE --- */
+.card-badge, .points-tag {
+    position: absolute;
+    top: 20px; right: 20px;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.card-badge { background: #ef5350; color: white; box-shadow: 0 0 10px rgba(239, 83, 80, 0.5); }
+.points-tag { background: var(--gold-medal); color: #1a1a1a; }
+/* --- ESTILIZAÇÃO DA NAVBAR INFERIOR --- */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(10, 17, 10, 0.95); /* Fundo quase preto para combinar com a placa-mãe */
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 2px solid var(--neon-green); /* Linha neon no topo */
+    box-shadow: 0 -5px 20px rgba(0, 230, 118, 0.2);
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.nav-item {
+    text-decoration: none !important; /* Remove o sublinhado roxo */
+    color: #b0bec5 !important; /* Cor cinza para itens inativos */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.75rem;
+    gap: 5px;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+/* Ícones da Nav */
+.nav-item i {
+    font-size: 1.4rem;
+}
+
+/* Item Ativo (Onde o usuário está) */
+.nav-item.active {
+    color: var(--neon-green) !important;
+    filter: drop-shadow(0 0 8px var(--neon-green));
+}
+
+/* Efeito ao passar o mouse */
+.nav-item:hover {
+    color: #fff !important;
+    transform: translateY(-3px);
+}
+
+/* Remove a cor roxa de link visitado */
+.nav-item:visited {
+    color: #b0bec5;
+}

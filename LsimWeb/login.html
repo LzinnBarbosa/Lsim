@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSIM - Login Portal</title>
+    
+    <link rel="icon" type="image/png" href="logo-icon.png">
+    <link rel="apple-touch-icon" href="logo-icon.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <div class="area">
+        <ul class="circles">
+            <li><i class="fa-solid fa-microchip"></i></li>
+            <li><i class="fa-solid fa-plug"></i></li>
+            <li><i class="fa-solid fa-battery-three-quarters"></i></li>
+            <li><i class="fa-solid fa-bolt"></i></li>
+            <li><i class="fa-solid fa-mobile-screen"></i></li>
+            <li><i class="fa-solid fa-microchip"></i></li>
+            <li><i class="fa-solid fa-gear"></i></li>
+            <li><i class="fa-solid fa-plug"></i></li>
+            <li><i class="fa-solid fa-microchip"></i></li>
+            <li><i class="fa-solid fa-laptop"></i></li>
+        </ul>
+    </div>
+
+    <div id="login-screen" class="screen active-screen">
+        <div class="login-card animated-in">
+            <div class="logo-container">
+                <i class="fa-solid fa-recycle rotate-icon"></i>
+            </div>
+            <h2>LSIM</h2>
+            <p>Logística Reversa Digital</p>
+            
+            <div class="input-group">
+                <input type="email" id="user" placeholder="Seu e-mail">
+                <input type="password" id="pass" placeholder="Sua senha">
+            </div>
+            
+            <button class="btn-action" onclick="tentarAcesso()">ACESSAR PORTAL</button>
+            
+            <p class="footer-text">
+                Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a>
+            </p>
+        </div>
+    </div>
+
+     <script type="module" src="js/index.js"></script>
+    
+</body>
+</html>

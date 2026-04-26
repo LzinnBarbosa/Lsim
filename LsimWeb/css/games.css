@@ -1,0 +1,186 @@
+/* css/games.css - Versão Otimizada Profissional */
+
+:root {
+    --neon-green: #39ff14;
+    --neon-blue: #00d2ff;
+    --cyber-red: #ff003c;
+    --dark-void: #050505;
+    --glass: rgba(255, 255, 255, 0.05);
+    --gold: #f1c40f;
+}
+
+body.cyber-rpg {
+    background: var(--dark-void);
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    overflow-x: hidden;
+}
+
+/* --- EFEITOS DE AMBIENTE --- */
+.scanline {
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background: linear-gradient(to bottom, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* --- HUD SUPERIOR --- */
+.game-hud {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background: linear-gradient(180deg, rgba(57, 255, 20, 0.1) 0%, transparent 100%);
+    border-bottom: 1px solid var(--neon-green);
+    margin-bottom: 40px;
+}
+
+.rank-badge {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rank-title {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px var(--neon-green);
+}
+
+.xp-needed {
+    font-size: 0.7rem;
+    color: var(--neon-blue);
+    letter-spacing: 1px;
+}
+
+/* --- GRID E CONTAINERS --- */
+.rpg-grid {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+    padding: 0 20px;
+}
+
+.avatar-customizer {
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+}
+
+.avatar-container-2d {
+    position: relative;
+    width: 100%;
+    height: 500px; /* Ou a altura das suas imagens */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000; /* Fundo do laboratório */
+}
+
+.layer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centraliza todas as camadas uma sobre a outra */
+    width: 100%;
+    height: auto;
+    pointer-events: none; /* Garante que os cliques passem para o fundo se necessário */
+}
+
+/* Ordenação de profundidade */
+.layer.base { z-index: 1; }
+#layer-head { z-index: 5; }
+#layer-arms { z-index: 10; }
+
+/* Esconde imagens vazias ou placeholders */
+.layer[src*="vazio"], .layer[src*="vazia"] {
+    opacity: 0;
+}
+
+/* --- ANIMAÇÕES DE GLITCH (INTERAÇÃO) --- */
+.glitch-active, .glitch-effect {
+    animation: ciber-glitch 0.2s infinite;
+    filter: hue-rotate(90deg) brightness(1.8) contrast(1.5) !important;
+    border-color: var(--cyber-red) !important;
+}
+
+@keyframes ciber-glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-3px, 3px); }
+    40% { transform: translate(-3px, -3px); }
+    60% { transform: translate(3px, 3px); }
+    80% { transform: translate(3px, -3px); }
+    100% { transform: translate(0); }
+}
+
+/* --- BOTÕES DE UPGRADE --- */
+.opt-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-upgrade {
+    position: relative;
+    overflow: hidden;
+    background: var(--glass);
+    border: 1px solid var(--neon-blue);
+    color: white;
+    padding: 10px 15px;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-upgrade:hover {
+    background: rgba(0, 210, 255, 0.2);
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.btn-upgrade:active {
+    transform: scale(0.95);
+}
+
+/* Efeito de expansão no clique */
+.btn-upgrade::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+.btn-upgrade:focus::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* --- OVERLAYS --- */
+.avatar-stats-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.8rem;
+    color: var(--neon-green);
+    z-index: 20;
+    background: rgba(0,0,0,0.7);
+    padding: 10px;
+    border-left: 3px solid var(--neon-green);
+    pointer-events: none;
+}
