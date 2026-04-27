@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSIM - Marketplace de Sucata</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/market.css">
+</head>
+<body>
+
+    <header class="market-nav">
+        <a href="home.html" class="logo-tech">LSIM_MKT</a>
+        
+        <div class="search-container">
+            <input type="text" placeholder="Pesquisar por chips, sucata ou periféricos..." id="searchInput">
+            <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="user-actions">
+            <a href="#" title="Mensagens"><i class="fa-solid fa-comment-dots"></i></a>
+            <a href="#" title="Meu Carrinho"><i class="fa-solid fa-cart-shopping"></i></a>
+            <a href="#" title="Meu Perfil"><i class="fa-solid fa-circle-user"></i></a>
+        </div>
+    </header>
+
+    <main class="main-market">
+        
+        <aside class="filters-sidebar">
+            <div class="filter-section">
+                <h3>Categorias</h3>
+                <label><input type="checkbox" class="cat-filter" value="processadores"> Processadores (12)</label>
+                <label><input type="checkbox" class="cat-filter" value="memorias"> Memórias (45)</label>
+                <label><input type="checkbox" class="cat-filter" value="gpu"> Placas de Vídeo (8)</label>
+                <label><input type="checkbox" class="cat-filter" value="sucata"> Sucata Geral (120)</label>
+            </div>
+
+            <div class="filter-section">
+                <h3>Preço Máximo</h3>
+                <input type="range" min="0" max="10000" value="10000" id="priceRange" class="cyber-range" style="width: 100%;">
+                
+                <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 1rem; font-family: 'Orbitron';">
+                    <span style="color: #555;">0 CR</span>
+                    <span id="priceValue" style="color: var(--neon-blue);">10.000</span>
+                    <span style="color: #555;">CR</span>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Localização</h3>
+                <select id="locationFilter" style="width: 100%; padding: 8px; background: #000; color: white; border: 1px solid rgba(255,255,255,0.1);">
+                    <option value="all">Todos os Setores</option>
+                    <option value="alfa">Setor Alfa (Centro)</option>
+                    <option value="industrial">Distrito Industrial</option>
+                    <option value="periferia">Zonas Periféricas</option>
+                </select>
+            </div>
+        </aside>
+
+        <section class="products-grid" id="productsGrid">
+            <div class="loading-status">Carregando banco de dados...</div>
+        </section>
+
+    </main>
+
+    <nav class="bottom-bar">
+        <a href="home.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Início</span></a>
+        <a href="mapa.html" class="nav-link"><i class="fa-solid fa-map"></i><span>Mapa</span></a>
+        <a href="marketplace.html" class="nav-link active"><i class="fa-solid fa-handshake"></i><span>Negócios</span></a>
+        <a href="games.html" class="nav-link"><i class="fa-solid fa-gamepad"></i><span>Games</span></a>
+        <a href="perfil.html" class="nav-link"><i class="fa-solid fa-user"></i><span>Perfil</span></a>
+    </nav>
+
+    <script type="module" src="Js/market.js"></script>
+</body>
+</html>

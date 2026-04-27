@@ -1,146 +1,210 @@
-import { getFirestore, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, updateDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-const db = getFirestore();
-const auth = getAuth();
+    const db = getFirestore();
+    const auth = getAuth();
 
-// --- CONFIGURAÇÃO DO BANCO DE DADOS DE PEÇAS ---
-// Certifique-se de que os nomes dos arquivos aqui sejam IGUAIS aos da sua pasta assets
-const PARTS_DATABASE = {
-    head: {
-        vazio: 'assets/avatar/cabeca_vazia.png',
-        upgrade: 'assets/avatar/capacete_cyber.png'
-    },
-    torso: {
-        vazio: 'assets/avatar/base_corpo.png',
-        upgrade: 'assets/avatar/blindagem_cobalto.png'
-    },
-    arms: {
-        vazio: 'assets/avatar/bracos_vazio.png',
-        upgrade: 'assets/avatar/protese_haptica.png'
-    }
-};
+    // --- CONFIGURAÇÃO DO BANCO DE DADOS DE PEÇAS ---
+    const PARTS_DATABASE = {
+        head: { vazio: 'assets/avatar/cabeca_vazia.png', upgrade: 'assets/avatar/capacete_cyber.png' },
+        torso: { vazio: 'assets/avatar/base_corpo.png', upgrade: 'assets/avatar/blindagem_cobalto.png' },
+        arms: { vazio: 'assets/avatar/bracos_vazio.png', upgrade: 'assets/avatar/protese_haptica.png' }
+    };
 
-// --- INICIALIZAÇÃO E MONITORAMENTO DE LOGIN ---
-onAuthStateChanged(auth, async (user) => {
-    if (user) {
-        console.log("🎮 Sistema de RPG Conectado:", user.email);
-        await carregarDadosUsuario(user.uid);
-    } else {
-        console.warn("Usuário não autenticado. O progresso não será salvo.");
-    }
-});
+    const QUIZ_DATA = [
+        { q: "Qual destes é considerado E-Lixo?", a: ["Restos de Comida", "Teclado Quebrado", "Garrafa PET"], c: 1 },
+        { q: "Onde ficam metais preciosos no PC?", a: ["Placas de Circuito", "Gabinete de Ferro", "Cabos de Força"], c: 0 },
+        { q: "Logística Reversa serve para:", a: ["Vender novos itens", "Recolher e reciclar produtos", "Entregar comida"], c: 1 }
+    ];
 
-/**
- * Carrega XP, Créditos e a aparência do Avatar do Firebase
- */
-async function carregarDadosUsuario(uid) {
-    try {
-        const userRef = doc(db, "usuarios", uid);
-        const snap = await getDoc(userRef);
+    // --- SELETORES GLOBAIS ---
+    const modal = document.getElementById('game-modal');
+    const mountPoint = document.getElementById('game-mount-point');
+    const gameTitle = document.getElementById('game-title');
+    const closeBtn = document.getElementById('close-game');
 
-        if (snap.exists()) {
-            const data = snap.data();
-            atualizarHUD(data.xp || 0, data.creditos || 0);
+    // --- INICIALIZAÇÃO E CARREGAMENTO ---
+    onAuthStateChanged(auth, async (user) => {
+        if (user) {
+            console.log("⚡ Sistema LSIM: Conectado como", user.email);
+            await carregarDadosIniciais(user.uid);
+        } else {
+            console.warn("⚠️ Sistema LSIM: Nenhum usuário autenticado encontrado.");
+        }
+    });
+
+    async function carregarDadosIniciais(uid) {
+        try {
+            const userRef = doc(db, "usuarios", uid);
+            const snap = await getDoc(userRef);
             
-            // Se houver configuração salva, aplica ao avatar
-            if (data.avatarConfig) {
-                Object.keys(data.avatarConfig).forEach(part => {
-                    const img = document.getElementById(`layer-${part}`);
-                    if (img) img.src = data.avatarConfig[part];
-                });
+            if (snap.exists()) {
+                const data = snap.data();
+                
+                // Atualiza HUD com segurança
+                const xpEl = document.getElementById('stat-xp');
+                const credEl = document.getElementById('credits');
+                if (xpEl) xpEl.innerText = data.xp || 0;
+                if (credEl) credEl.innerText = data.creditos || 0;
+                
+                // Carrega Avatar salvo
+                if (data.avatarConfig) {
+                    Object.keys(data.avatarConfig).forEach(part => {
+                        const img = document.getElementById(`layer-${part}`);
+                        if (img) img.src = data.avatarConfig[part];
+                    });
+                }
             }
+        } catch (error) {
+            console.error("❌ Erro ao carregar dados:", error);
         }
-    } catch (error) {
-        console.error("Erro ao carregar dados do RPG:", error);
-    }
-}
-
-/**
- * Atualiza o HUD (XP e Créditos)
- */
-function atualizarHUD(xp, creditos) {
-    const xpBar = document.querySelector('.progress-mini div');
-    const creditosEl = document.getElementById('credits');
-    
-    // Progresso baseado em 1000 XP
-    const progresso = (xp % 1000) / 10; 
-    if (xpBar) xpBar.style.width = `${progresso}%`;
-
-    if (creditosEl) {
-        animateValue("credits", 0, creditos, 1500);
-    }
-}
-
-/**
- * Lógica de Troca de Peças (window. para ser acessível pelo HTML)
- */
-window.updatePart = function(partType) {
-    console.log(`🔧 Iniciando Bio-Upgrade: ${partType}`);
-
-    const container = document.querySelector('.avatar-container-2d');
-    const layer = document.getElementById(`layer-${partType}`);
-
-    if (!layer) {
-        console.error(`Erro: Camada layer-${partType} não encontrada.`);
-        return;
     }
 
-    // 1. Efeito Visual de Glitch
-    container.classList.add('glitch-active');
+    // --- LÓGICA DE NAVEGAÇÃO DE ABAS ---
+    const setupTabs = () => {
+        const btnMissions = document.getElementById('tab-missions');
+        const btnCustom = document.getElementById('tab-custom');
+        const viewMissions = document.getElementById('missions-content');
+        const viewCustom = document.getElementById('customizer-content');
 
-    // 2. Lógica de Troca
-    const currentSrc = layer.getAttribute('src');
-    let nextSrc = PARTS_DATABASE[partType].upgrade;
+        if (btnMissions && btnCustom && viewMissions && viewCustom) {
+            btnMissions.addEventListener('click', () => {
+                btnMissions.classList.add('active');
+                btnCustom.classList.remove('active');
+                viewMissions.classList.add('active');
+                viewCustom.classList.remove('active');
+            });
 
-    // Se já estiver com o upgrade, volta para o vazio
-    if (currentSrc.includes(PARTS_DATABASE[partType].upgrade)) {
-        nextSrc = PARTS_DATABASE[partType].vazio;
-    }
-
-    // 3. Aplica a mudança com delay para o efeito visual
-    setTimeout(async () => {
-        layer.src = nextSrc;
-        container.classList.remove('glitch-active');
-        
-        console.log(`✅ Bio-Upgrade de ${partType} concluído.`);
-
-        // 4. Salva no Firebase automaticamente
-        if (auth.currentUser) {
-            await salvarNoFirebase(partType, nextSrc);
-        }
-    }, 250);
-};
-
-/**
- * Salva a peça atual no Firestore
- */
-async function salvarNoFirebase(part, path) {
-    const userRef = doc(db, "usuarios", auth.currentUser.uid);
-    try {
-        await updateDoc(userRef, {
-            [`avatarConfig.${part}`]: path
-        });
-        console.log("💾 Aparência salva na nuvem.");
-    } catch (e) {
-        console.error("Erro ao salvar no Firebase:", e);
-    }
-}
-
-/**
- * Auxiliar: Animação de Números
- */
-function animateValue(id, start, end, duration) {
-    const obj = document.getElementById(id);
-    if (!obj) return;
-    let startTimestamp = null;
-    const step = (timestamp) => {
-        if (!startTimestamp) startTimestamp = timestamp;
-        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-        obj.innerHTML = Math.floor(progress * (end - start) + start).toLocaleString('pt-BR');
-        if (progress < 1) {
-            window.requestAnimationFrame(step);
+            btnCustom.addEventListener('click', () => {
+                btnCustom.classList.add('active');
+                btnMissions.classList.remove('active');
+                viewCustom.classList.add('active');
+                viewMissions.classList.remove('active');
+            });
         }
     };
-    window.requestAnimationFrame(step);
-}
+    setupTabs();
+
+    // --- SISTEMA DE CUSTOMIZAÇÃO (Global para onclick no HTML) ---
+    window.updatePart = async function(partType) {
+        const container = document.querySelector('.avatar-container-2d');
+        const layer = document.getElementById(`layer-${partType}`);
+        
+        if (!layer || !auth.currentUser) {
+            alert("Erro: Personagem não encontrado ou usuário deslogado.");
+            return;
+        }
+
+        container.classList.add('glitch-active');
+        
+        // Alterna entre peça de upgrade e peça vazia
+        let nextSrc = layer.src.includes(PARTS_DATABASE[partType].upgrade) 
+            ? PARTS_DATABASE[partType].vazio 
+            : PARTS_DATABASE[partType].upgrade;
+
+        setTimeout(async () => {
+            layer.src = nextSrc;
+            container.classList.remove('glitch-active');
+            
+            try {
+                const userRef = doc(db, "usuarios", auth.currentUser.uid);
+                await updateDoc(userRef, { 
+                    [`avatarConfig.${partType}`]: nextSrc 
+                });
+            } catch (e) {
+                console.error("Erro ao salvar upgrade:", e);
+            }
+        }, 200);
+    };
+
+    // --- MOTOR DO JOGO ---
+    // Usando delegação de evento para garantir que funcione
+    document.addEventListener('click', (e) => {
+        if (e.target && e.target.classList.contains('launch-btn')) {
+            const gameType = e.target.getAttribute('data-game');
+            if (gameType === 'quiz') iniciarQuiz();
+        }
+    });
+
+    function iniciarQuiz() {
+        if (!modal || !mountPoint) return;
+        
+        modal.classList.add('active');
+        gameTitle.innerText = "SISTEMA_DE_TRIAGEM_V1";
+        let currentIdx = 0;
+        let score = 0;
+
+        function renderQuestion() {
+            const item = QUIZ_DATA[currentIdx];
+            mountPoint.innerHTML = `
+                <div class="quiz-box">
+                    <p class="quiz-q" style="font-size: 1.2rem; margin-bottom: 20px;">${item.q}</p>
+                    <div class="opt-list" style="display:flex; flex-direction:column; gap:10px;">
+                        ${item.a.map((opt, i) => `
+                            <button class="btn-upgrade opt-btn" data-idx="${i}">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>`;
+
+            mountPoint.querySelectorAll('.opt-btn').forEach(b => {
+                b.onclick = () => {
+                    if (parseInt(b.dataset.idx) === item.c) score++;
+                    currentIdx++;
+                    if (currentIdx < QUIZ_DATA.length) renderQuestion();
+                    else finalizarJogo(score);
+                };
+            });
+        }
+        renderQuestion();
+    }
+
+    async function finalizarJogo(pontos) {
+        mountPoint.innerHTML = `<div class="loader">SINCRONIZANDO_RECOMPENSAS...</div>`;
+        const user = auth.currentUser;
+        const totalQuestao = QUIZ_DATA.length;
+        const ganhouTudo = pontos === totalQuestao;
+
+        if (user && ganhouTudo) {
+            try {
+                const userRef = doc(db, "usuarios", user.uid);
+                const snap = await getDoc(userRef);
+                const userData = snap.data() || {};
+
+                const novoXP = (userData.xp || 0) + 50;
+                const novosCreditos = (userData.creditos || 0) + 20;
+
+                await updateDoc(userRef, { xp: novoXP, creditos: novosCreditos });
+                await addDoc(collection(db, "usuarios", user.uid, "historico"), {
+                    descricao: "Sucesso no Quiz de Triagem",
+                    data: new Date()
+                });
+
+                mountPoint.innerHTML = `
+                    <div class="result-screen">
+                        <h3 style="color: var(--neon-green)">MISSÃO_CONCLUÍDA</h3>
+                        <p>+50 XP | +20 CRÉDITOS SINCRONIZADOS</p>
+                        <button class="btn-upgrade" onclick="location.reload()" style="margin-top:20px">VOLTAR AO HUB</button>
+                    </div>`;
+            } catch (err) {
+                console.error(err);
+                mountPoint.innerHTML = `<p>Erro ao salvar recompensas.</p>`;
+            }
+        } else {
+            mountPoint.innerHTML = `
+                <div class="result-screen">
+                    <h3 style="color: var(--cyber-red)">FALHA_NA_ANÁLISE</h3>
+                    <p>Você acertou ${pontos}/${totalQuestao}. <br> É necessário 100% para ganhar bônus.</p>
+                    <button class="btn-upgrade" onclick="location.reload()" style="margin-top:20px">TENTAR NOVAMENTE</button>
+                </div>`;
+        }
+    }
+
+    // Fechamento do Modal
+    if (closeBtn) {
+        closeBtn.onclick = () => {
+            modal.classList.remove('active');
+            mountPoint.innerHTML = ""; // Limpa o jogo ao fechar
+        };
+    }

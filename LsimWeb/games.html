@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSIM - Eco-Social RPG</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/games.css"> 
+</head>
+<body class="cyber-rpg">
+    <div class="scanline"></div>
+
+    <div class="main-container">
+        <header class="game-hud">
+            <div class="rank-badge">
+                <div class="rank-icon-container">
+                    <i class="fa-solid fa-microchip" style="color: var(--neon-green); font-size: 2rem;"></i>
+                </div>
+                <div class="rank-text">
+                    <span class="rank-title">ENGENHEIRO DE SUCATA</span>
+                    <span class="xp-needed">PRÓXIMO NÍVEL: ESTRATEGISTA ECO-SOCIAL (450 XP)</span>
+                </div>
+            </div>
+            <div class="game-resources">
+                <div class="res-box">
+                    <i class="fa-solid fa-bolt" style="color: var(--neon-blue);"></i>
+                    <span id="stat-xp">0</span> XP
+                </div>
+                <div class="res-box">
+                    <i class="fa-solid fa-coins" style="color: #f1c40f;"></i>
+                    <span id="credits">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="rpg-grid">
+            <section class="avatar-customizer glass-card">
+                <h2 class="title-tech">LABORATÓRIO DE BIO UPGRADE</h2>
+                
+                <div class="internal-tabs">
+                    <button class="tab-btn active" id="tab-custom">VISUAL UNIT</button>
+                    <button class="tab-btn" id="tab-missions">MISSION CENTER</button>
+                </div>
+
+                <div id="customizer-content" class="tab-view active">
+                    <div class="avatar-container-2d">
+                        <img src="assets/avatar/base_corpo.png" class="layer base" id="layer-body" alt="Base">
+                        <img src="assets/avatar/cabeca_vazia.png" class="layer" id="layer-head" alt="Cabeça">
+                        <img src="assets/avatar/bracos_vazio.png" class="layer" id="layer-arms" alt="Equipamento">
+                        
+                        <div class="avatar-stats-overlay">
+                            <span>ESTÁMINA: 85</span>
+                            <span>AGILIDADE: 40</span>
+                            <span>RECICLAGEM: 92%</span>
+                        </div>
+                        <div class="hud-overlay-vignette"></div>
+                    </div>
+                    
+                    <div class="custom-options">
+                        <h3>COMPONENTES VISUAIS</h3>
+                        <div class="opt-group">
+                            <button class="btn-upgrade" onclick="updatePart('head')">CIRCUITOS CRANIANOS</button>
+                            <button class="btn-upgrade" onclick="updatePart('torso')">BLINDAGEM COBALTO</button>
+                            <button class="btn-upgrade" onclick="updatePart('arms')">PRÓTESE HÁPTICA</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="missions-content" class="tab-view">
+                    <div class="missions-list">
+                        <div class="mission-card glass-card">
+                            <div class="mission-icon"><i class="fa-solid fa-terminal"></i></div>
+                            <div class="mission-info">
+                                <h4>QUIZ: PROTOCOLO_TRIAGEM</h4>
+                                <p>Classifique o e-lixo corretamente para ganhar XP.</p>
+                                <div class="mission-rewards">
+                                    <span><i class="fa-solid fa-bolt"></i> +50 XP</span>
+                                    <span><i class="fa-solid fa-coins"></i> +20 CR</span>
+                                </div>
+                            </div>
+                            <button class="btn-upgrade launch-btn" data-game="quiz">CONECTAR</button>
+                        </div>
+
+                        <div class="mission-card glass-card">
+                            <div class="mission-icon"><i class="fa-solid fa-microchip"></i></div>
+                            <div class="mission-info">
+                                <h4>EXTRATOR DE METAIS</h4>
+                                <p>Recupere materiais valiosos de hardwares antigos.</p>
+                                <div class="mission-rewards">
+                                    <span><i class="fa-solid fa-bolt"></i> +100 XP</span>
+                                    <span><i class="fa-solid fa-coins"></i> +50 CR</span>
+                                </div>
+                            </div>
+                            <button class="btn-upgrade launch-btn" data-game="extractor">CONECTAR</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="hall-of-fame glass-card">
+                <h2 class="title-tech">HALL OF RECYCLERS</h2>
+                <div class="patent-list">
+                    <div class="patent-item locked">
+                        <div class="patent-icon"><i class="fa-solid fa-atom"></i></div>
+                        <span>ARQUITETO DE NANO-ESTRUTURAS</span>
+                    </div>
+                    <div class="patent-item active">
+                        <div class="patent-icon"><i class="fa-solid fa-gears"></i></div>
+                        <span>ENGENHEIRO DE SUCATA</span>
+                    </div>
+                    <div class="patent-item done">
+                        <div class="patent-icon"><i class="fa-solid fa-wrench"></i></div>
+                        <span>TÉCNICO DE CAMPO</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <div id="game-modal" class="game-modal-overlay">
+        <div class="game-container glass-card">
+            <div class="game-header">
+                <span id="game-title">SISTEMA CARREGANDO...</span>
+                <button id="close-game" class="btn-close">&times;</button>
+            </div>
+            <div id="game-mount-point">
+                </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="mapa.html" class="nav-item"><i class="fa-solid fa-map-location-dot"></i><span>Mapa</span></a>
+        <a href="marketplace.html" class="nav-item"><i class="fa-solid fa-handshake"></i><span>Negócios</span></a>
+        <a href="games.html" class="nav-item active"><i class="fa-solid fa-gamepad"></i><span>Games</span></a>
+        <a href="perfil.html" class="nav-item"><i class="fa-solid fa-user"></i><span>Perfil</span></a>
+    </nav>
+
+    <script type="module" src="Js/games.js"></script>
+</body>
+</html>

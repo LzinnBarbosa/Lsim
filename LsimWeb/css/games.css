@@ -14,6 +14,7 @@ body.cyber-rpg {
     color: #fff;
     font-family: 'Orbitron', sans-serif;
     overflow-x: hidden;
+    margin: 0;
 }
 
 /* --- EFEITOS DE AMBIENTE --- */
@@ -59,12 +60,57 @@ body.cyber-rpg {
     letter-spacing: 1px;
 }
 
+.res-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,0,0,0.5);
+    padding: 10px 15px;
+    border: 1px solid var(--glass);
+    border-radius: 5px;
+}
+
+/* --- SISTEMA DE ABAS (CRÍTICO PARA FUNCIONAR) --- */
+.tab-view {
+    display: none; /* Esconde por padrão */
+    animation: fadeIn 0.4s ease;
+}
+
+.tab-view.active {
+    display: block; /* Mostra quando ativo */
+}
+
+.internal-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--glass);
+    padding-bottom: 15px;
+}
+
+.tab-btn {
+    background: transparent;
+    border: 1px solid var(--glass);
+    color: #888;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    transition: 0.3s;
+}
+
+.tab-btn.active {
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+    box-shadow: inset 0 0 10px rgba(57, 255, 20, 0.2);
+}
+
 /* --- GRID E CONTAINERS --- */
 .rpg-grid {
     display: grid;
     grid-template-columns: 1fr 350px;
     gap: 30px;
     padding: 0 20px;
+    margin-bottom: 100px; /* Espaço para nav inferior */
 }
 
 .avatar-customizer {
@@ -73,114 +119,172 @@ body.cyber-rpg {
     border-radius: 20px;
     padding: 30px;
     position: relative;
+    backdrop-filter: blur(10px);
 }
 
 .avatar-container-2d {
     position: relative;
     width: 100%;
-    height: 500px; /* Ou a altura das suas imagens */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #000; /* Fundo do laboratório */
+    max-width: 400px;
+    height: 400px;
+    margin: 0 auto;
+    background: radial-gradient(circle, #1a1a1a 0%, #000 100%);
+    border: 1px solid var(--neon-blue);
+    overflow: hidden;
 }
 
 .layer {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%); /* Centraliza todas as camadas uma sobre a outra */
+    top: 0;
+    left: 0;
     width: 100%;
-    height: auto;
-    pointer-events: none; /* Garante que os cliques passem para o fundo se necessário */
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.3s ease;
 }
 
-/* Ordenação de profundidade */
-.layer.base { z-index: 1; }
-#layer-head { z-index: 5; }
-#layer-arms { z-index: 10; }
-
-/* Esconde imagens vazias ou placeholders */
+/* Esconde imagens vazias - Se o src contiver 'vazio', fica invisível */
 .layer[src*="vazio"], .layer[src*="vazia"] {
     opacity: 0;
 }
 
-/* --- ANIMAÇÕES DE GLITCH (INTERAÇÃO) --- */
-.glitch-active, .glitch-effect {
-    animation: ciber-glitch 0.2s infinite;
-    filter: hue-rotate(90deg) brightness(1.8) contrast(1.5) !important;
-    border-color: var(--cyber-red) !important;
-}
-
-@keyframes ciber-glitch {
-    0% { transform: translate(0); }
-    20% { transform: translate(-3px, 3px); }
-    40% { transform: translate(-3px, -3px); }
-    60% { transform: translate(3px, 3px); }
-    80% { transform: translate(3px, -3px); }
-    100% { transform: translate(0); }
-}
-
-/* --- BOTÕES DE UPGRADE --- */
-.opt-group {
+/* --- MISSION CENTER (CARDS) --- */
+.missions-list {
     display: flex;
-    gap: 10px;
-    margin-top: 20px;
+    flex-direction: column;
+    gap: 15px;
 }
 
+.mission-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: rgba(255,255,255,0.03);
+    border-left: 4px solid var(--neon-blue);
+    transition: 0.3s;
+}
+
+.mission-card:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateX(10px);
+}
+
+.mission-icon {
+    font-size: 2rem;
+    color: var(--neon-blue);
+}
+
+.mission-rewards {
+    display: flex;
+    gap: 15px;
+    font-size: 0.8rem;
+    margin-top: 10px;
+    color: var(--gold);
+}
+
+/* --- MODAL DO JOGO --- */
+.game-modal-overlay {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.game-modal-overlay.active {
+    display: flex;
+}
+
+.game-container {
+    width: 90%;
+    max-width: 600px;
+    background: var(--dark-void);
+    border: 2px solid var(--neon-blue);
+    padding: 25px;
+    box-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--neon-blue);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.btn-close {
+    background: transparent;
+    border: none;
+    color: var(--cyber-red);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* --- BOTÕES E ANIMAÇÕES --- */
 .btn-upgrade {
-    position: relative;
-    overflow: hidden;
     background: var(--glass);
     border: 1px solid var(--neon-blue);
     color: white;
     padding: 10px 15px;
     font-family: 'Orbitron', sans-serif;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: 0.2s;
 }
 
 .btn-upgrade:hover {
-    background: rgba(0, 210, 255, 0.2);
-    box-shadow: 0 0 10px var(--neon-blue);
+    background: var(--neon-blue);
+    color: black;
 }
 
-.btn-upgrade:active {
-    transform: scale(0.95);
+.glitch-active {
+    animation: ciber-glitch 0.2s infinite;
+    filter: hue-rotate(90deg) brightness(1.5);
 }
 
-/* Efeito de expansão no clique */
-.btn-upgrade::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    transition: width 0.4s ease, height 0.4s ease;
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.btn-upgrade:focus::after {
-    width: 300px;
-    height: 300px;
+@keyframes ciber-glitch {
+    0% { transform: translate(0); }
+    25% { transform: translate(-2px, 2px); }
+    50% { transform: translate(2px, -2px); }
+    75% { transform: translate(-1px, -1px); }
+    100% { transform: translate(0); }
 }
 
-/* --- OVERLAYS --- */
-.avatar-stats-overlay {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
+/* --- HALL OF FAME / PATENTES --- */
+.patent-list {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 10px;
+}
+
+.patent-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255,255,255,0.03);
     font-size: 0.8rem;
+    opacity: 0.5;
+}
+
+.patent-item.active {
+    opacity: 1;
+    border: 1px solid var(--neon-green);
     color: var(--neon-green);
-    z-index: 20;
-    background: rgba(0,0,0,0.7);
-    padding: 10px;
-    border-left: 3px solid var(--neon-green);
-    pointer-events: none;
+}
+
+.patent-item.done {
+    opacity: 1;
+    color: var(--gold);
 }

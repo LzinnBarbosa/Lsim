@@ -1,0 +1,240 @@
+ :root {
+            --neon-green: #39ff14;
+            --neon-blue: #00d2ff;
+            --cyber-red: #ff003c;
+            --dark-void: #050505;
+            --dark-gray: #121212;
+            --glass: rgba(255, 255, 255, 0.05);
+            --gold: #f1c40f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark-void);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Efeito de Scanline (CRT) */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 9999;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* --- HEADER (Estilo Amazon/Mercado Livre) --- */
+        .market-nav {
+            background: var(--dark-gray);
+            border-bottom: 1px solid var(--neon-blue);
+            padding: 1rem 5%;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-tech {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-decoration: none;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .search-container {
+            flex: 1;
+            position: relative;
+            display: flex;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 12px 20px;
+            background: #000;
+            border: 1px solid var(--glass);
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-container input:focus {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.2);
+        }
+
+        .search-btn {
+            padding: 0 20px;
+            background: var(--neon-blue);
+            border: none;
+            color: #000;
+            cursor: pointer;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* --- LAYOUT PRINCIPAL --- */
+        .main-market {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            padding: 2rem 5%;
+            gap: 2rem;
+        }
+
+        /* FILTROS (Estilo OLX) */
+        .filters-sidebar {
+            background: var(--glass);
+            padding: 1.5rem;
+            border-radius: 4px;
+            height: fit-content;
+        }
+
+        .filter-section {
+            margin-bottom: 2rem;
+        }
+
+        .filter-section h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .filter-section label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-section label:hover {
+            color: var(--neon-green);
+        }
+
+        /* GRADE DE PRODUTOS (Estilo Shopee/FB) */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .item-card {
+            background: var(--dark-gray);
+            border: 1px solid var(--glass);
+            transition: 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .item-card:hover {
+            border-color: var(--neon-green);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 180px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .item-image i {
+            font-size: 3rem;
+            color: var(--glass);
+        }
+
+        .item-content {
+            padding: 15px;
+        }
+
+        .item-price {
+            font-size: 1.4rem;
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .item-title {
+            font-size: 0.95rem;
+            color: #ccc;
+            margin-bottom: 10px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .item-location {
+            font-size: 0.75rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge-new {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--neon-blue);
+            color: #000;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* NAVBAR INFERIOR (Mobile Friendly) */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--dark-gray);
+            border-top: 1px solid var(--neon-green);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px;
+            z-index: 100;
+        }
+
+        .nav-link {
+            color: #888;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.7rem;
+        }
+
+        .nav-link.active {
+            color: var(--neon-green);
+        }
+
+        .nav-link i {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }

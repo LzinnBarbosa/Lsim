@@ -1,29 +1,126 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=<div class="content-scroll">
-    <div class="user-header">
-        <i class="fa-solid fa-circle-user fa-5x"></i>
-        <h3>Nome do Usuário</h3>
-        <p>Patente: Eco-Recruta 🌿</p>
-    </div>
-
-    <div class="card" onclick="abrirDados()">
-        <i class="fa-solid fa-address-card"></i> Meus Dados
-    </div>
-    <div class="card" onclick="abrirHistorico()">
-        <i class="fa-solid fa-clock-rotate-left"></i> Histórico de Descartes
-    </div>
-    <div class="card" onclick="abrirPortfolio()">
-        <i class="fa-solid fa-book-open"></i> Meu Portfólio (Flipbook)
-    </div>
-
-    <button class="btn-action" style="background: #c0392b;" onclick="logout()">SAIR</button>
-</div>, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSIM - Perfil do Operador</title>
     
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/perfil.css"> 
+</head>
+<body class="cyber-rpg">
+    <div class="scanline"></div>
+
+    <main class="main-container">
+        <header class="profile-header glass-card">
+            <div class="header-main-info">
+                <div class="profile-avatar-frame">
+                    <img src="assets/avatar/base_corpo.png" id="user-photo" alt="Avatar">
+                    <div class="online-indicator"></div>
+                </div> 
+                
+                <div class="user-identity">
+                    <h1 id="user-name"></h1> <div class="nickname-form">
+                        <input type="text" id="input-nickname" placeholder="Novo apelido..." maxlength="15">
+                        <button id="btn-save-nickname" class="btn-neon">ATUALIZAR ID</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="btn-logout" class="btn-logout-neon">ENCERRAR SESSÃO</button>
+            </div>
+        </header>
+
+        <div class="profile-content-grid">
+            
+            <div class="stats-column">
+                <section class="glass-card stats-panel">
+                    <h2 class="title-tech"><i class="fa-solid fa-address-card"></i> REGISTROS DO OPERADOR</h2>
+                    
+                    <div class="stats-display-row">
+                        <div class="stat-card-mini">
+                            <i class="fa-solid fa-bolt icon-xp"></i>
+                            <div class="stat-data">
+                                <span class="stat-value" id="stat-xp">0</span>
+                                <label>TOTAL XP</label>
+                            </div>
+                        </div>
+
+                        <div class="stat-card-mini">
+                            <i class="fa-solid fa-coins icon-credits"></i>
+                            <div class="stat-data">
+                                <span class="stat-value" id="stat-credits">0</span>
+                                <label>E-WASTE CRÉDITOS</label>
+                            </div>
+                        </div>
+
+                        <div class="stat-card-mini">
+                            <i class="fa-solid fa-recycle icon-recycle"></i>
+                            <div class="stat-data">
+                                <span class="stat-value">92%</span>
+                                <label>TAXA DE RECICLAGEM</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="level-progress-container">
+                        <div class="level-header">
+                            <span>NÍVEL DO OPERADOR</span>
+                            <span id="user-level-text">Nível 1</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="level-bar-fill" class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="glass-card logs-panel">
+                    <h2 class="title-tech"><i class="fa-solid fa-terminal"></i>LOGS DE ATIVIDADE</h2>
+                    <div class="history-list" id="history-logs"> 
+                        <p class="empty-msg">Sincronizando registros...</p>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="achievements-column">
+                <section class="glass-card achievements-panel">
+                    <h2 class="title-tech"><i class="fa-solid fa-trophy"></i> CONQUISTAS ATIVAS</h2>
+                    
+                    <div class="medals-grid">
+                        <div class="medal-slot unlocked" title="E-Waste Recycling Pin">
+                            <img src="https://cdn-icons-png.flaticon.com/512/10433/10433054.png" alt="Badge">
+                        </div>
+                        <div class="medal-slot locked">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <div class="medal-slot locked">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <div class="medal-slot locked">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                    </div>
+
+                    <div class="achievement-details">
+                        <h4 id="medal-title">E-Waste Recycling Pin</h4>
+                        <p id="medal-desc">Concedido por processar componentes eletrônicos de alta fidelidade.</p>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="mapa.html" class="nav-item"><i class="fa-solid fa-map-location-dot"></i><span>Mapa</span></a>
+        <a href="marketplace.html" class="nav-item"><i class="fa-solid fa-handshake"></i><span>Negócios</span></a>
+        <a href="games.html" class="nav-item"><i class="fa-solid fa-gamepad"></i><span>Games</span></a>
+        <a href="perfil.html" class="nav-item active"><i class="fa-solid fa-user"></i><span>Perfil</span></a>
+    </nav>
+
+    <script type="module" src="Js/perfil.js"></script>
 </body>
 </html>
